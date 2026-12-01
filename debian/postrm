@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+case "$1" in
+ remove|purge)
+  if [ -f /usr/share/openmediavault/scripts/helper-functions ]; then
+    if [ "$1" = purge ]; then
+      . /etc/default/openmediavault
+      . /usr/share/openmediavault/scripts/helper-functions
+      omv_config_delete "/config/system/loginblur"
+    fi
+    dpkg-trigger update-workbench
+    systemctl restart openmediavault-engined
+  fi
+ ;;
+esac
+#DEBHELPER#
+exit 0
