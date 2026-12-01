@@ -6,21 +6,20 @@ omv-login-page .content omv-intuition-form-page .mat-card {
     -webkit-backdrop-filter: blur({{ config.blur }}px) !important;
     border-radius: {{ config.radius }}px !important;
     box-shadow: none !important;
-    color: {{ config.textcolor }} !important;
 {% if config.border | to_bool %}
     border: 1px solid rgba(255,255,255,{{ config.borderopacity / 100.0 }}) !important;
 {% else %}
     border: none !important;
 {% endif %}
 }
-omv-login-page .mat-card input,
-omv-login-page .mat-card label,
-omv-login-page .mat-card .mat-form-field-label,
-omv-login-page .mat-card .mat-mdc-floating-label,
-omv-login-page .mat-card mat-icon {
+/* Preserve Angular Material error states and native button styling. */
+omv-login-page .mat-card mat-form-field:not(.mat-form-field-invalid):not(.mat-mdc-form-field-invalid) input,
+omv-login-page .mat-card mat-form-field:not(.mat-form-field-invalid):not(.mat-mdc-form-field-invalid) .mat-form-field-label,
+omv-login-page .mat-card mat-form-field:not(.mat-form-field-invalid):not(.mat-mdc-form-field-invalid) .mat-mdc-floating-label,
+omv-login-page .mat-card mat-form-field:not(.mat-form-field-invalid):not(.mat-mdc-form-field-invalid) mat-icon {
     color: {{ config.textcolor }} !important;
 }
-omv-login-page .mat-card .mat-form-field-underline {
+omv-login-page .mat-card mat-form-field:not(.mat-form-field-invalid):not(.mat-mdc-form-field-invalid) .mat-form-field-underline {
     background-color: {{ config.textcolor }} !important;
     opacity: .5;
 }
