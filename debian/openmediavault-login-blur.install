@@ -1,0 +1,2 @@
+usr/share/openmediavault/* usr/share/openmediavault/
+srv/salt/omv/deploy/loginblur srv/salt/omv/deploy/
