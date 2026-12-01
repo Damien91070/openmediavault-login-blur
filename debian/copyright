@@ -1,0 +1,11 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: openmediavault-login-blur
+Source: https://github.com/Damien91070/openmediavault-login-blur
+
+Files: *
+Copyright: 2026 Damien91070
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 or any later version.
+ On Debian systems the full license is in /usr/share/common-licenses/GPL-3.
