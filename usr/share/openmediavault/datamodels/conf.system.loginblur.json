@@ -1,0 +1,53 @@
+{
+  "type": "config",
+  "id": "conf.system.loginblur",
+  "title": "Login Blur",
+  "queryinfo": {
+    "xpath": "/config/system/loginblur",
+    "iterable": false
+  },
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true
+    },
+    "blur": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50,
+      "default": 20
+    },
+    "opacity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 30
+    },
+    "radius": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30,
+      "default": 12
+    },
+    "background": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "default": "#191919"
+    },
+    "textcolor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "default": "#FFFFFF"
+    },
+    "border": {
+      "type": "boolean",
+      "default": true
+    },
+    "borderopacity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 15
+    }
+  }
+}
