@@ -1,50 +1,36 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 {% set config = salt['omv_conf.get']('conf.system.loginblur') %}
-{% set revision = salt['hashutil.sha256_digest'](config | json) %}
 {% if config.enable | to_bool %}
+loginblur_stage:
+  file.directory:
+    - name: /run/omv-loginblur
+    - user: root
+    - group: root
+    - mode: '0700'
+
 loginblur_css:
   file.managed:
-    - name: /var/www/openmediavault/assets/loginblur.css
+    - name: /run/omv-loginblur/loginblur.css
     - source: salt://{{ tpldir }}/files/loginblur.css.j2
     - template: jinja
     - context:
         config: {{ config | json }}
-    - user: root
-    - group: root
-    - mode: '0644'
+    - mode: '0600'
+    - require:
+      - file: loginblur_stage
 
-loginblur_nginx:
-  file.managed:
-    - name: /etc/nginx/openmediavault-webgui.d/loginblur.conf
-    - contents: |
-        sub_filter '</head>' '<link rel="stylesheet" href="/assets/loginblur.css?v={{ revision }}"></head>';
-        sub_filter_once on;
-    - user: root
-    - group: root
-    - mode: '0644'
+loginblur_apply:
+  cmd.run:
+    - name: |
+        set -eu
+        revision=$(sha256sum /run/omv-loginblur/loginblur.css | cut -d ' ' -f 1)
+        printf '%s\n' "sub_filter '</head>' '<link rel=\"stylesheet\" href=\"/assets/loginblur.css?v=$revision\"></head>';" 'sub_filter_once on;' > /run/omv-loginblur/loginblur.conf
+        /bin/sh /usr/share/openmediavault/loginblur/deploy.sh enable /run/omv-loginblur/loginblur.css /run/omv-loginblur/loginblur.conf
+    - shell: /bin/sh
     - require:
       - file: loginblur_css
 {% else %}
-loginblur_nginx:
-  file.absent:
-    - name: /etc/nginx/openmediavault-webgui.d/loginblur.conf
-
-loginblur_css:
-  file.absent:
-    - name: /var/www/openmediavault/assets/loginblur.css
-    - require:
-      - file: loginblur_nginx
+loginblur_apply:
+  cmd.run:
+    - name: /bin/sh /usr/share/openmediavault/loginblur/deploy.sh disable
 {% endif %}
-
-loginblur_validate_nginx:
-  cmd.run:
-    - name: nginx -t
-    - require:
-      - file: loginblur_nginx
-      - file: loginblur_css
-
-loginblur_reload_nginx:
-  cmd.run:
-    - name: systemctl reload nginx
-    - require:
-      - cmd: loginblur_validate_nginx
