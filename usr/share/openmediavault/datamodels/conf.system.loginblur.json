@@ -1,9 +1,8 @@
 {
   "type": "config",
   "id": "conf.system.loginblur",
-  "title": "Login Blur",
   "queryinfo": {
-    "xpath": "/config/system/loginblur",
+    "xpath": ".//system/loginblur",
     "iterable": false
   },
   "properties": {
