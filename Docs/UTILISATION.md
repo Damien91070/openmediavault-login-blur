@@ -19,6 +19,23 @@ Système > Workbench > Login Blur. Enregistrer les paramètres puis appliquer le
 
 Le bouton « Rétablir les valeurs par défaut » restaure ces huit paramètres après confirmation. Appliquer ensuite les changements en attente.
 
+## Explication des paramètres
+
+- **Activé :** active la personnalisation ; désactiver restaure le formulaire natif sans effacer les réglages.
+- **Flou :** 0 px net, 20 px modéré, 50 px intense. Conseil : 15–25 px.
+- **Opacité du fond :** 0 % transparent, 30 % translucide, 100 % opaque (masque le flou). Conseil : 20–35 %.
+- **Rayon :** 0 px angles droits, 12 px arrondis modérés, 30 px très arrondis.
+- **Fond :** #191919 anthracite, #000000 noir, #FFFFFF blanc, #0D47A1 bleu foncé, #1B5E20 vert foncé.
+- **Texte :** #FFFFFF sur fond sombre, #191919 sur fond clair. Le bouton et les couleurs de validation doivent conserver leur style natif.
+- **Bordure :** contour blanc facultatif de 1 px.
+- **Opacité de bordure :** 0 % invisible, 15 % discret, 50 % marqué, 100 % opaque.
+
+![Exemples visuels](settings-examples.svg)
+
+## Simulateur interactif
+
+[Télécharger le simulateur HTML](https://raw.githubusercontent.com/Damien91070/openmediavault-login-blur/main/Docs/simulator.html), enregistrer sous simulator.html et ouvrir dans le navigateur. Sélectionner Français. Les huit paramètres, la réinitialisation et l'export JSON sont disponibles. Aucune connexion au NAS ; aperçu indicatif.
+
 ## Diagnostic
 
 ```sh
