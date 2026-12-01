@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+case "$1" in
+ configure)
+  omv-confdbadm create conf.system.loginblur
+  dpkg-trigger update-workbench
+  systemctl restart openmediavault-engined
+  omv-salt deploy run loginblur
+ ;;
+esac
+#DEBHELPER#
+exit 0
