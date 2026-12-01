@@ -1,0 +1,14 @@
+Source: openmediavault-login-blur
+Section: admin
+Priority: optional
+Maintainer: Damien91070 <Damien91070@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://github.com/Damien91070/openmediavault-login-blur
+Rules-Requires-Root: no
+
+Package: openmediavault-login-blur
+Architecture: all
+Depends: openmediavault (>= 8.0), openmediavault (<< 9.0), ${misc:Depends}
+Description: Login form appearance customization for OpenMediaVault
+ Customize the login form using an independent stylesheet and nginx filter.
