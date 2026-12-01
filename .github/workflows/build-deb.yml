@@ -20,7 +20,7 @@ jobs:
         run: |
           find usr -name '*.inc' -exec sh -c 'for f do php -l "$f" || exit 1; done' sh {} +
           find usr -name '*.json' -exec sh -c 'for f do python3 -m json.tool "$f" /dev/null || exit 1; done' sh {} +
-          for script in debian/postinst debian/prerm debian/postrm usr/share/openmediavault/confdb/create.d/50loginblur.sh; do sh -n "$script" || exit 1; done
+          for script in debian/postinst debian/prerm debian/postrm usr/share/openmediavault/confdb/create.d/conf.system.loginblur.sh; do sh -n "$script" || exit 1; done
           python3 -c 'import pathlib,yaml; [yaml.safe_load(p.read_text()) for p in pathlib.Path("usr").rglob("*.yaml")]'
           msgfmt --check-format -o /dev/null usr/share/openmediavault/locale/fr_FR/openmediavault-login-blur.po
       - name: Test deployment rollback
@@ -34,6 +34,8 @@ jobs:
           mkdir -p dist
           cp ../openmediavault-login-blur_*_all.deb dist/
           dpkg-deb --info dist/*.deb
+          dpkg-deb -x dist/*.deb /tmp/loginblur-package
+          test -x /tmp/loginblur-package/usr/share/openmediavault/confdb/create.d/conf.system.loginblur.sh
       - uses: actions/upload-artifact@v4
         with:
           name: openmediavault-login-blur-deb
