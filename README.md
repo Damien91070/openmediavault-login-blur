@@ -17,9 +17,26 @@ Experimental plugin for OpenMediaVault 8 (Debian 13) providing a configurable gl
 
 The intended configuration page is System > Workbench > Login Blur. Save settings and apply pending changes. Reset to defaults restores all eight settings after confirmation; apply pending changes afterwards. English and French interface strings are provided.
 
+## Settings explained
+
+- **Enabled:** turns customization on or off; disabling restores the native login appearance without discarding settings.
+- **Blur:** 0 px is sharp, 20 px is moderate, 50 px is strong. Recommended: 15–25 px.
+- **Background opacity:** 0% is transparent, 30% translucent, 100% opaque (hides the blur). Recommended: 20–35%.
+- **Corner radius:** 0 px square, 12 px moderately rounded, 30 px very rounded.
+- **Background color:** #191919 charcoal, #000000 black, #FFFFFF white, #0D47A1 dark blue, #1B5E20 dark green.
+- **Text color:** #FFFFFF for dark backgrounds, #191919 for light backgrounds. Native button and validation styling are intended to remain unchanged.
+- **Border:** optional white 1 px outline.
+- **Border opacity:** 0% invisible, 15% subtle, 50% prominent, 100% opaque.
+
+![Illustrative settings comparisons](Docs/settings-examples.svg)
+
+## Interactive simulator
+
+[Download the standalone simulator HTML](https://raw.githubusercontent.com/Damien91070/openmediavault-login-blur/main/Docs/simulator.html) (save as simulator.html and open locally in your browser). It supports English and French, all eight settings, reset and JSON export. It does not connect to your NAS. Preview is illustrative.
+
 ## Status
 
-**Experimental beta: do not install on a production NAS yet.** GitHub Actions builds the Debian package and tests deployment with simulated Nginx commands. Real OMV integration remains unverified.
+**Experimental beta: do not install on a production NAS yet.** GitHub Actions builds the Debian package and tests deployment with simulated Nginx commands. Beta 2 installation, initial rendering, French Workbench UI and disabling were tested on OMV 8.8.0-2. Reset, redeployment and removal/purge remain to be validated.
 
 The plugin uses the existing Nginx WebGUI include directory and attempts to restore previous generated files if validation or reload fails. Future OMV releases may require CSS selector changes. Wallpaper management is not included.
 
