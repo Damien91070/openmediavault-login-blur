@@ -1,54 +1,53 @@
-{
-  "type": "rpc",
-  "id": "rpc.loginblur.setsettings",
-  "params": {
-    "type": "object",
-    "properties": {
-      "enable": {
-        "type": "boolean"
-      },
-      "blur": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 50
-      },
-      "opacity": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 100
-      },
-      "radius": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 30
-      },
-      "background": {
-        "type": "string",
-        "pattern": "^#[0-9a-fA-F]{6}$"
-      },
-      "textcolor": {
-        "type": "string",
-        "pattern": "^#[0-9a-fA-F]{6}$"
-      },
-      "border": {
-        "type": "boolean"
-      },
-      "borderopacity": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 100
+[
+  {
+    "type": "rpc",
+    "id": "rpc.loginblur.setsettings",
+    "params": {
+      "type": "object",
+      "properties": {
+        "enable": {
+          "type": "boolean",
+          "required": true
+        },
+        "blur": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50,
+          "required": true
+        },
+        "opacity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "required": true
+        },
+        "radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30,
+          "required": true
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "required": true
+        },
+        "textcolor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "required": true
+        },
+        "border": {
+          "type": "boolean",
+          "required": true
+        },
+        "borderopacity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "required": true
+        }
       }
-    },
-    "required": [
-      "enable",
-      "blur",
-      "opacity",
-      "radius",
-      "background",
-      "textcolor",
-      "border",
-      "borderopacity"
-    ],
-    "additionalProperties": false
+    }
   }
-}
+]
