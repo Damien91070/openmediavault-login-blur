@@ -42,7 +42,11 @@ The configuration page is System > Workbench > Login Blur. Save settings and app
 
 ## Interactive simulator
 
-[Download the standalone simulator HTML](https://raw.githubusercontent.com/Damien91070/openmediavault-login-blur/main/Docs/simulator.html) (save as simulator.html and open locally in your browser). It supports English and French, all eight settings, reset and JSON export. It does not connect to your NAS. Preview is illustrative.
+**[Launch the interactive simulator](https://damien91070.github.io/openmediavault-login-blur/Docs/simulator.html)** — opens directly in your browser, no download required.
+
+It supports English and French, all eight settings, reset and JSON export. It does not connect to your NAS. Preview is illustrative.
+
+For offline use, [download the standalone HTML](https://raw.githubusercontent.com/Damien91070/openmediavault-login-blur/main/Docs/simulator.html) and save it as simulator.html.
 
 ## Status
 
