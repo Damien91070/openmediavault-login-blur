@@ -61,4 +61,4 @@ jobs:
           package="dist/openmediavault-login-blur_${version}-1_all.deb"
           test -f "$package"
           sha256sum "$package" | sed 's|dist/||' > dist/SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" "$package" dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --notes 'First stable release for OMV 8. See README for installation and compatibility.'
+          gh release create "$GITHUB_REF_NAME" "$package" dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
