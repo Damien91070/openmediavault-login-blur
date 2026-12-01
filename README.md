@@ -7,7 +7,7 @@ Plugin for OpenMediaVault 8 (Debian 13) providing a configurable glass effect on
 Download the Debian package from [Releases](https://github.com/Damien91070/openmediavault-login-blur/releases).
 
 ```sh
-apt install ./openmediavault-login-blur_1.0.0-1_all.deb
+apt install ./openmediavault-login-blur_1.0.1-1_all.deb
 ```
 
 Remove with `apt remove openmediavault-login-blur`, or purge settings with `apt purge openmediavault-login-blur`.
@@ -50,7 +50,7 @@ For offline use, [download the standalone HTML](https://raw.githubusercontent.co
 
 ## Status
 
-**Version 1.0.0 — first stable release.** Beta 2 was tested on OMV 8.8.0-2: installation, rendering, French UI, disabling, reset, Nginx redeployment and purge. GitHub Actions also tests simulated deployment rollback. Other OMV versions and browsers are not exhaustively tested.
+**Version 1.0.1 — reset confirmation fix.** The missing Yes/No buttons in 1.0.0 were fixed and the correction tested on OMV 8.8.0-2. Beta 2 was tested on OMV 8.8.0-2: installation, rendering, French UI, disabling, reset, Nginx redeployment and purge. GitHub Actions also tests simulated deployment rollback. Other OMV versions and browsers are not exhaustively tested.
 
 The plugin uses the existing Nginx WebGUI include directory and attempts to restore previous generated files if validation or reload fails. Future OMV releases may require CSS selector changes. Wallpaper management is not included.
 
