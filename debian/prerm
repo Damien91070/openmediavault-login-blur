@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+    rm -f /etc/nginx/openmediavault-webgui.d/loginblur.conf /var/www/openmediavault/assets/loginblur.css
+    nginx -t
+    systemctl reload nginx
+fi
+#DEBHELPER#
+exit 0
