@@ -2,6 +2,7 @@ name: Build Debian package
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -41,3 +42,23 @@ jobs:
           name: openmediavault-login-blur-deb
           path: dist/*.deb
           if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: openmediavault-login-blur-deb
+          path: dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          package="dist/openmediavault-login-blur_${version}-1_all.deb"
+          test -f "$package"
+          sha256sum "$package" | sed 's|dist/||' > dist/SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" "$package" dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --notes 'First stable release for OMV 8. See README for installation and compatibility.'
