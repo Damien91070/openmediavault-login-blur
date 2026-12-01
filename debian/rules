@@ -1,0 +1,7 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_fixperms:
+	dh_fixperms
+	chmod 0755 debian/openmediavault-login-blur/usr/share/openmediavault/confdb/create.d/50loginblur.sh
