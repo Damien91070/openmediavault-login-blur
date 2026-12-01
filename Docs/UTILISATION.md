@@ -17,7 +17,7 @@ Système > Workbench > Login Blur. Enregistrer les paramètres puis appliquer le
 | Bordure | Oui | Oui / Non |
 | Opacité bordure | 15 % | 0–100 |
 
-Ces valeurs permettent une réinitialisation manuelle.
+Le bouton « Rétablir les valeurs par défaut » restaure ces huit paramètres après confirmation. Appliquer ensuite les changements en attente.
 
 ## Diagnostic
 
