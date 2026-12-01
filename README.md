@@ -15,7 +15,7 @@ Experimental plugin for OpenMediaVault 8 (Debian 13) providing a configurable gl
 | Border | Enabled | Yes / No |
 | Border opacity | 15% | 0–100 |
 
-The intended configuration page is System > Workbench > Login Blur. Save settings and apply pending changes.
+The intended configuration page is System > Workbench > Login Blur. Save settings and apply pending changes. Reset to defaults restores all eight settings after confirmation; apply pending changes afterwards. English and French interface strings are provided.
 
 ## Status
 
