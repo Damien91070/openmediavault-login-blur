@@ -66,6 +66,7 @@ data:
     buttons:
       - text: _("Reset to defaults")
         confirmationDialogConfig:
+          template: confirmation
           title: _("Confirmation")
           message: _("Reset all Login Blur settings to their defaults?")
         execute:
