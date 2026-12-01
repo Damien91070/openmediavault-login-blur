@@ -1,0 +1,8 @@
+version: "1.0"
+type: navigation-item
+data:
+  path: "system.workbench.loginblur"
+  position: 30
+  text: _("Login Blur")
+  icon: tune
+  url: "/system/workbench/loginblur"
