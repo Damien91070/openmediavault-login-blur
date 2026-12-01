@@ -18,9 +18,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate source files
         run: |
-          find usr -name '*.inc' -exec php -l {} +
+          find usr -name '*.inc' -exec sh -c 'for f do php -l "$f" || exit 1; done' sh {} +
           find usr -name '*.json' -exec sh -c 'for f do python3 -m json.tool "$f" /dev/null || exit 1; done' sh {} +
           for script in debian/postinst debian/prerm debian/postrm usr/share/openmediavault/confdb/create.d/50loginblur.sh; do sh -n "$script" || exit 1; done
+      - name: Test deployment rollback
+        run: |
+          sh -n usr/share/openmediavault/loginblur/deploy.sh
+          python3 -m unittest discover -s tests -v
       - name: Build
         run: |
           chmod +x debian/rules
