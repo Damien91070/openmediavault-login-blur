@@ -14,13 +14,15 @@ jobs:
       - name: Install build dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates build-essential debhelper dpkg-dev php-cli python3 python3-yaml
+          apt-get install -y --no-install-recommends git ca-certificates build-essential debhelper dpkg-dev php-cli python3 python3-yaml gettext
       - uses: actions/checkout@v4
       - name: Validate source files
         run: |
           find usr -name '*.inc' -exec sh -c 'for f do php -l "$f" || exit 1; done' sh {} +
           find usr -name '*.json' -exec sh -c 'for f do python3 -m json.tool "$f" /dev/null || exit 1; done' sh {} +
           for script in debian/postinst debian/prerm debian/postrm usr/share/openmediavault/confdb/create.d/50loginblur.sh; do sh -n "$script" || exit 1; done
+          python3 -c 'import pathlib,yaml; [yaml.safe_load(p.read_text()) for p in pathlib.Path("usr").rglob("*.yaml")]'
+          msgfmt --check-format -o /dev/null usr/share/openmediavault/locale/fr_FR/openmediavault-login-blur.po
       - name: Test deployment rollback
         run: |
           sh -n usr/share/openmediavault/loginblur/deploy.sh
