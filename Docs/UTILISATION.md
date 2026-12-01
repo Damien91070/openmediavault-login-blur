@@ -1,8 +1,16 @@
 # Login Blur — Guide utilisateur
 
-Plugin expérimental pour OMV 8 sous Debian 13. Ne pas installer en production avant validation fonctionnelle.
+Version 1.0.0 pour OMV 8 sous Debian 13. Tests fonctionnels réalisés avec la bêta 2 sur OMV 8.8.0-2.
 
-## Configuration prévue
+## Installation
+
+Télécharger le paquet depuis les [releases](https://github.com/Damien91070/openmediavault-login-blur/releases).
+
+```sh
+apt install ./openmediavault-login-blur_1.0.0-1_all.deb
+```
+
+## Configuration
 
 Système > Workbench > Login Blur. Enregistrer les paramètres puis appliquer les changements en attente.
 
@@ -51,10 +59,16 @@ Fichiers générés par le plugin :
 
 Le script tente de restaurer les fichiers précédents si la validation ou le rechargement échoue. Une interruption brutale n'est pas couverte par les tests actuels. Si le rollback échoue, consulter le chemin de sauvegarde indiqué dans le message d'erreur.
 
-## Désinstallation prévue
+## Désinstallation
 
 ```sh
 apt remove openmediavault-login-blur
 ```
 
-La purge doit également supprimer les paramètres ConfDB. Ces opérations restent à valider sur OMV 8.
+Pour supprimer également les paramètres ConfDB :
+
+```sh
+apt purge openmediavault-login-blur
+```
+
+La purge a été validée sur OMV 8.8.0-2 avec la bêta 2.
