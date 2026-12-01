@@ -1,13 +1,13 @@
 # Login Blur — Guide utilisateur
 
-Version 1.0.0 pour OMV 8 sous Debian 13. Tests fonctionnels réalisés avec la bêta 2 sur OMV 8.8.0-2.
+Version 1.0.1 pour OMV 8 sous Debian 13. Tests fonctionnels réalisés avec la bêta 2 sur OMV 8.8.0-2.
 
 ## Installation
 
 Télécharger le paquet depuis les [releases](https://github.com/Damien91070/openmediavault-login-blur/releases).
 
 ```sh
-apt install ./openmediavault-login-blur_1.0.0-1_all.deb
+apt install ./openmediavault-login-blur_1.0.1-1_all.deb
 ```
 
 ## Configuration
@@ -24,6 +24,8 @@ Système > Workbench > Login Blur. Enregistrer les paramètres puis appliquer le
 | Texte | #FFFFFF | HEX |
 | Bordure | Oui | Oui / Non |
 | Opacité bordure | 15 % | 0–100 |
+
+La version 1.0.1 corrige l’absence des boutons Oui/Non dans la confirmation, correctif testé sur OMV 8.8.0-2.
 
 Le bouton « Rétablir les valeurs par défaut » restaure ces huit paramètres après confirmation. Appliquer ensuite les changements en attente.
 
