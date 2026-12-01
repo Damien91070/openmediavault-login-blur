@@ -1,0 +1,8 @@
+version: "1.0"
+type: route
+data:
+  url: "/system/workbench/loginblur"
+  title: _("Login Blur")
+  editing: true
+  notificationTitle: _("Updated Login Blur settings.")
+  component: omv-system-workbench-loginblur-form-page
