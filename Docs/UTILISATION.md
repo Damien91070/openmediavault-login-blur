@@ -42,7 +42,11 @@ Le bouton « Rétablir les valeurs par défaut » restaure ces huit paramètres 
 
 ## Simulateur interactif
 
-[Télécharger le simulateur HTML](https://raw.githubusercontent.com/Damien91070/openmediavault-login-blur/main/Docs/simulator.html), enregistrer sous simulator.html et ouvrir dans le navigateur. Sélectionner Français. Les huit paramètres, la réinitialisation et l'export JSON sont disponibles. Aucune connexion au NAS ; aperçu indicatif.
+**[Ouvrir le simulateur interactif](https://damien91070.github.io/openmediavault-login-blur/Docs/simulator.html)** — directement dans le navigateur, sans téléchargement.
+
+Sélectionner Français. Les huit paramètres, la réinitialisation et l'export JSON sont disponibles. Aucune connexion au NAS ; aperçu indicatif.
+
+Pour une utilisation hors ligne, [télécharger le fichier HTML](https://raw.githubusercontent.com/Damien91070/openmediavault-login-blur/main/Docs/simulator.html) et l'enregistrer sous simulator.html.
 
 ## Diagnostic
 
