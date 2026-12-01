@@ -64,6 +64,25 @@ data:
           max: 100
           required: true
     buttons:
+      - text: _("Reset to defaults")
+        confirmationDialogConfig:
+          title: _("Confirmation")
+          message: _("Reset all Login Blur settings to their defaults?")
+        execute:
+          type: request
+          request:
+            service: LoginBlur
+            method: setSettings
+            params:
+              enable: true
+              blur: 20
+              opacity: 30
+              radius: 12
+              background: "#191919"
+              textcolor: "#FFFFFF"
+              border: true
+              borderopacity: 15
+            reloadDataOnSuccess: true
       - template: submit
       - template: cancel
         execute:
