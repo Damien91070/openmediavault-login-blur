@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: openmediavault-login-blur\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Login Blur"
+msgstr "Flou de connexion"
+
+msgid "Enabled"
+msgstr "Activé"
+
+msgid "Blur intensity (px)"
+msgstr "Intensité du flou (px)"
+
+msgid "Background opacity (%)"
+msgstr "Opacité du fond (%)"
+
+msgid "Corner radius (px)"
+msgstr "Rayon des angles (px)"
+
+msgid "Background color (HEX)"
+msgstr "Couleur du fond (HEX)"
+
+msgid "Text color (HEX)"
+msgstr "Couleur du texte (HEX)"
+
+msgid "Show border"
+msgstr "Afficher la bordure"
+
+msgid "Border opacity (%)"
+msgstr "Opacité de la bordure (%)"
+
+msgid "Reset to defaults"
+msgstr "Rétablir les valeurs par défaut"
+
+msgid "Reset all Login Blur settings to their defaults?"
+msgstr "Rétablir tous les paramètres de flou de connexion ?"
+
+msgid "Confirmation"
+msgstr "Confirmation"
