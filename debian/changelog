@@ -1,3 +1,10 @@
+openmediavault-login-blur (1.0.0-1) unstable; urgency=medium
+
+  * First stable release; retain tested beta 2 plugin implementation.
+  * Document installation, settings, simulator and validated lifecycle tests.
+
+ -- Damien91070 <Damien91070@users.noreply.github.com>  Tue, 01 Dec 2026 23:35:00 +0100
+
 openmediavault-login-blur (1.0.0~beta2-1) unstable; urgency=medium
 
   * Fix ConfDB creation script filename.
