@@ -1,0 +1,71 @@
+version: "1.0"
+type: component
+data:
+  name: omv-system-workbench-loginblur-form-page
+  type: formPage
+  config:
+    request:
+      service: LoginBlur
+      get:
+        method: getSettings
+      post:
+        method: setSettings
+    fields:
+      - type: checkbox
+        name: enable
+        label: _("Enabled")
+        value: true
+      - type: numberInput
+        name: blur
+        label: _("Blur intensity (px)")
+        value: 20
+        validators:
+          min: 0
+          max: 50
+          required: true
+      - type: numberInput
+        name: opacity
+        label: _("Background opacity (%)")
+        value: 30
+        validators:
+          min: 0
+          max: 100
+          required: true
+      - type: numberInput
+        name: radius
+        label: _("Corner radius (px)")
+        value: 12
+        validators:
+          min: 0
+          max: 30
+          required: true
+      - type: textInput
+        name: background
+        label: _("Background color (HEX)")
+        value: "#191919"
+        validators:
+          required: true
+      - type: textInput
+        name: textcolor
+        label: _("Text color (HEX)")
+        value: "#FFFFFF"
+        validators:
+          required: true
+      - type: checkbox
+        name: border
+        label: _("Show border")
+        value: true
+      - type: numberInput
+        name: borderopacity
+        label: _("Border opacity (%)")
+        value: 15
+        validators:
+          min: 0
+          max: 100
+          required: true
+    buttons:
+      - template: submit
+      - template: cancel
+        execute:
+          type: url
+          url: "/system/workbench"
