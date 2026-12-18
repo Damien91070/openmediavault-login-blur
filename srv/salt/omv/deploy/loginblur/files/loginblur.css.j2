@@ -31,3 +31,11 @@ omv-login-page :is(.mat-card, .mat-mdc-card) mat-form-field:not(.mat-form-field-
 omv-login-page :is(.mat-card, .mat-mdc-card) input {
     caret-color: {{ config.textcolor }} !important;
 }
+
+/* Match the field surface to the configured foreground without overriding error colors. */
+omv-login-page .mat-mdc-card .mat-mdc-text-field-wrapper {
+    background-color: color-mix(in srgb, {{ config.textcolor }} 12%, {{ config.background }}) !important;
+}
+omv-login-page .mat-mdc-card input {
+    color: {{ config.textcolor }} !important;
+}
