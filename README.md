@@ -34,7 +34,7 @@ The configuration page is System > Workbench > Login Blur. Save settings and app
 - **Background opacity:** 0% is transparent, 30% translucent, 100% opaque (hides the blur). Recommended: 20–35%.
 - **Corner radius:** 0 px square, 12 px moderately rounded, 30 px very rounded.
 - **Background color:** #191919 charcoal, #000000 black, #FFFFFF white, #0D47A1 dark blue, #1B5E20 dark green.
-- **Text color:** #FFFFFF for dark backgrounds, #191919 for light backgrounds. Native button and validation styling are intended to remain unchanged.
+- **Text color:** #FFFFFF for dark backgrounds, #191919 for light backgrounds. Native button and validation styling are intended to remain unchanged. Choose contrasting colors; saturated backgrounds may reduce native error-message readability.
 - **Border:** optional white 1 px outline.
 - **Border opacity:** 0% invisible, 15% subtle, 50% prominent, 100% opaque.
 
@@ -50,7 +50,7 @@ For offline use, [download the standalone HTML](https://raw.githubusercontent.co
 
 ## Status
 
-**Version 1.0.2 — MDC compatibility update (pending NAS validation).** Supports legacy and MDC cards, improves field contrast, invalidates the cached Salt template on installation and displays package version and changelog date in settings. Version 1.0.1 was the reset confirmation fix. The missing Yes/No buttons in 1.0.0 were fixed and the correction tested on OMV 8.8.0-2. Beta 2 was tested on OMV 8.8.0-2: installation, rendering, French UI, disabling, reset, Nginx redeployment and purge. GitHub Actions also tests simulated deployment rollback. Other OMV versions and browsers are not exhaustively tested.
+**Version 1.0.2 — MDC compatibility update.** Validated by the maintainer on OMV 8.9.1, including legacy UI compatibility and Salt cache invalidation. Supports legacy and MDC cards, improves field contrast, invalidates the cached Salt template on installation and displays package version and changelog date in settings. Version 1.0.1 was the reset confirmation fix. The missing Yes/No buttons in 1.0.0 were fixed and the correction tested on OMV 8.8.0-2. Beta 2 was tested on OMV 8.8.0-2: installation, rendering, French UI, disabling, reset, Nginx redeployment and purge. GitHub Actions also tests simulated deployment rollback. Other OMV versions and browsers are not exhaustively tested.
 
 The plugin uses the existing Nginx WebGUI include directory and attempts to restore previous generated files if validation or reload fails. Future OMV releases may require CSS selector changes. Wallpaper management is not included.
 
