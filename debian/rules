@@ -5,3 +5,7 @@
 override_dh_fixperms:
 	dh_fixperms
 	chmod 0755 debian/openmediavault-login-blur/usr/share/openmediavault/confdb/create.d/conf.system.loginblur.sh
+
+override_dh_install:
+	dh_install
+	sed -i -e 's/@PACKAGE_VERSION@/$(shell dpkg-parsechangelog -S Version)/g' -e 's/@PACKAGE_DATE@/$(shell LC_ALL=C date -u -d "$$(dpkg-parsechangelog -S Date)" +%Y-%m-%d)/g' debian/openmediavault-login-blur/usr/share/openmediavault/workbench/component.d/omv-system-workbench-loginblur-form-page.yaml

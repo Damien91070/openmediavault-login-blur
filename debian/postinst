@@ -5,6 +5,7 @@ case "$1" in
   omv-confdbadm create conf.system.loginblur
   dpkg-trigger update-workbench
   systemctl restart openmediavault-engined
+  rm -f /var/cache/salt/minion/files/base/omv/deploy/loginblur/files/loginblur.css.j2
   omv-salt deploy run loginblur
  ;;
 esac

@@ -63,6 +63,9 @@ data:
           min: 0
           max: 100
           required: true
+      - type: hint
+        hintType: info
+        text: "openmediavault-login-blur — @PACKAGE_VERSION@ — @PACKAGE_DATE@"
     buttons:
       - text: _("Reset to defaults")
         confirmationDialogConfig:
